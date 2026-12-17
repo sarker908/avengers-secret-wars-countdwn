@@ -32,6 +32,29 @@ html { height: 100%; scroll-padding-top: env(safe-area-inset-top, 0px); }
 body { margin: 0; height: 100%; background: var(--ink); color: var(--silver); font-family: var(--label); overflow-x: hidden; animation: fade 1.6s ease-out both; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
+
+/* Cinemate shortcut */
+.watch-marvel {
+  position: fixed; top: max(1.1rem, env(safe-area-inset-top)); left: max(1.1rem, env(safe-area-inset-left));
+  z-index: 10; display: inline-flex; align-items: center; gap: .55rem;
+  padding: .72rem 1.05rem; color: #ffe2a0; text-decoration: none;
+  font: 700 .82rem/1 var(--label); letter-spacing: .12em; text-transform: uppercase;
+  background: linear-gradient(135deg, rgba(48, 8, 13, .88), rgba(13, 5, 13, .92));
+  border: 1px solid rgba(255, 164, 83, .58); border-radius: 3px;
+  box-shadow: 0 0 18px rgba(212, 38, 28, .22), inset 0 0 14px rgba(255, 106, 43, .08);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, color .2s ease;
+}
+.watch-marvel::before { content: "✦"; color: var(--ember); font-size: 1rem; }
+.watch-marvel:hover, .watch-marvel:focus-visible {
+  color: #fff4d6; border-color: var(--gold); transform: translateY(-2px);
+  box-shadow: 0 0 22px rgba(255, 83, 40, .38), inset 0 0 16px rgba(255, 106, 43, .14);
+  outline: none;
+}
+@media (max-width: 480px) {
+  .watch-marvel { top: max(.7rem, env(safe-area-inset-top)); left: max(.7rem, env(safe-area-inset-left)); padding: .62rem .78rem; font-size: .7rem; }
+}
+
 /* atmosphere */
 .neb, .vig, .cracks, #fx { position: fixed; pointer-events: none; }
 .neb { inset: -20%; z-index: 0; will-change: transform; animation: drift 48s ease-in-out infinite alternate;
@@ -84,6 +107,7 @@ body.released .div { animation: glow 1.5s ease-in-out infinite; }
 </style>
 </head>
 <body>
+<a class="watch-marvel" href="https://cinemate.fun/home/" target="_blank" rel="noopener noreferrer" aria-label="Watch Marvel movies on Cinemate">Watch Marvel Movies</a>
 <div class="neb"></div><div class="neb b"></div>
 <svg class="cracks" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <polyline points="0,150 130,190 210,160 340,260 420,250 520,350"/>
